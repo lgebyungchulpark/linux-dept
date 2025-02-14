@@ -90,7 +90,7 @@ static int dept_per_cpu_ready;
  */
 #define DEPT_WARN_ON_ONCE(c)						\
 	({								\
-		int __ret = 0;						\
+		int __ret = !!(c);					\
 									\
 		if (likely(DEPT_READY_WARN))				\
 			__ret = WARN_ONCE(c, "DEPT_WARN_ON_ONCE: " #c);	\
@@ -105,7 +105,7 @@ static int dept_per_cpu_ready;
 
 #define DEPT_WARN_ON(c)							\
 	({								\
-		int __ret = 0;						\
+		int __ret = !!(c);					\
 									\
 		if (likely(DEPT_READY_WARN))				\
 			__ret = WARN(c, "DEPT_WARN_ON: " #c);		\
