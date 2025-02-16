@@ -126,6 +126,7 @@ struct rcu_tasks {
 	unsigned long barrier_q_start;
 	char *name;
 	char *kname;
+	struct dept_key dkey;
 };
 
 static void call_rcu_tasks_iw_wakeup(struct irq_work *iwp);
@@ -297,6 +298,7 @@ static void cblist_init_generic(struct rcu_tasks *rtp)
 		shift++;
 	WRITE_ONCE(rtp->percpu_enqueue_shift, shift);
 	WRITE_ONCE(rtp->percpu_dequeue_lim, lim);
+	dept_key_init(&rtp->dkey);
 	smp_store_release(&rtp->percpu_enqueue_lim, lim);
 
 	pr_info("%s: Setting shift to %d and lim to %d rcu_task_cb_adjust=%d rcu_task_cpu_ids=%d.\n",
@@ -434,7 +436,7 @@ static void __maybe_unused rcu_barrier_tasks_generic(struct rcu_tasks *rtp)
 	}
 	rtp->barrier_q_start = jiffies;
 	rcu_seq_start(&rtp->barrier_q_seq);
-	init_completion(&rtp->barrier_q_completion);
+	init_completion_key(&rtp->barrier_q_completion, &rtp->dkey);
 	atomic_set(&rtp->barrier_q_count, 2);
 	for_each_possible_cpu(cpu) {
 		if (cpu >= smp_load_acquire(&rtp->percpu_dequeue_lim))

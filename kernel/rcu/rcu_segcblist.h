@@ -8,6 +8,7 @@
  */
 
 #include <linux/rcu_segcblist.h>
+#include <linux/dept_sdt.h>
 
 /* Return number of callbacks in the specified callback list. */
 static inline long rcu_cblist_n_cbs(struct rcu_cblist *rclp)

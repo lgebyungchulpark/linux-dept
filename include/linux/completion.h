@@ -36,6 +36,12 @@ do {							\
 	__init_completion(x);				\
 } while (0)
 
+#define init_completion_key(x, k)			\
+do {							\
+	sdt_map_init_key(&(x)->dmap, k);		\
+	__init_completion(x);				\
+} while (0)
+
 /*
  * XXX: No use cases for now. Fill the body when needed.
  */
